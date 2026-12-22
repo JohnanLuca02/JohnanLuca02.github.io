@@ -153,6 +153,38 @@
 		</div>
 	</section>
 
+	<!-- DA PUBBLICARE SOLO quando nello schema KiCad ci sono: fusibile principale, fusibile del
+	     GBL, correnti accanto agli AWG. Poi lanciare tools/power_scheme.sh e togliere questo commento. -->
+	<section id="power-scheme" class="two-col">
+		<div class="prose">
+			<h2>Power scheme</h2>
+			<p>Before the boards could become a robot, someone had to decide how everything connects. I drew this scheme from scratch: battery, protections, four power distribution boards, twelve actuators, four CAN buses, computer and sensors on a single sheet.</p>
+			<p>It is also the assembly guide. It gives the gauge of every power cable, the order of the actuators on each CAN bus and where to enable the termination resistors.</p>
+
+			<h3>Sizing cables without measurements</h3>
+			<p>The real current draw could only be measured once the robot was wired. So I sized each cable for the total nominal current it could carry, plus a 50% margin for the peaks of the motors.</p>
+
+			<h3>An emergency stop that fails safe</h3>
+			<p>The emergency button does not cut the battery line: it cuts the coil of the main relay, through a normally closed contact. A small button is enough, no software is involved, and a broken wire has the same effect as pressing it.</p>
+			<p>Its limit is a relay with welded contacts, which no button can open. Pre-charging the line lowers that risk, and the main fuse next to the battery covers a short circuit while the robot is running.</p>
+
+			<dl class="facts">
+				<dt>Battery line</dt><dd>8 AWG</dd>
+				<dt>To each PDB</dt><dd>10 AWG</dd>
+				<dt>To each motor</dt><dd>14 AWG</dd>
+				<dt>Signals</dt><dd>20 AWG</dd>
+				<dt>Tools</dt><dd>KiCad</dd>
+			</dl>
+			<p><a href="https://github.com/JohnanLuca02/BYTE_Electronics/blob/main/BYTE_Power_Scheme/BYTE_Power_Scheme.pdf" target="_blank" rel="noopener">Open the full scheme (PDF)</a></p>
+		</div>
+		<div class="shots">
+			<figure class="shot shot--sheet" style="--r:0.785">
+				<a href="images/byte_power_scheme.png"><img src="images/byte_power_scheme.png" width="2295" height="2925" loading="lazy" alt="Power scheme of BYTE: the battery feeds four power distribution boards through the main relay, each board feeds three motors, and the SPIne connects the Jetson to the motors over four CAN buses"></a>
+				<figcaption class="gallery-caption">The power scheme of BYTE. Click to enlarge.</figcaption>
+			</figure>
+		</div>
+	</section>
+
 	<section id="gbl">
 		<div class="two-col">
 			<div class="prose">

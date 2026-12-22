@@ -195,6 +195,9 @@ img, video { max-width: 100%; }
 .shot img, .shot video { display: block; width: 100%; height: auto; aspect-ratio: var(--r); object-fit: cover; background: var(--mask-deep); clip-path: var(--chamfer); }
 /* Render di schede con sfondo trasparente: intere, con un margine attorno. */
 .shot--board img { object-fit: contain; padding: 1.1rem; }
+/* Fogli tecnici (schemi): su fondo chiaro, larghi quanto la colonna. */
+.shot--sheet { max-width: none; }
+.shot--sheet img { background: #fff; }
 .shot a:hover img { filter: brightness(1.08); }
 /* clip-path taglierebbe il contorno del focus: lo si disegna sul link. */
 .shot a:focus-visible { outline-offset: 4px; }
