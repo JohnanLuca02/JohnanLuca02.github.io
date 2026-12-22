@@ -4,6 +4,13 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>BYTE | Johnan Luca</title>
+	<meta name="description" content="BYTE, a quadruped robot by the BARK team: project leadership, pre-charge circuit and power distribution board.">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="BYTE | Johnan Luca">
+	<meta property="og:description" content="BYTE, a quadruped robot by the BARK team: project leadership, pre-charge circuit and power distribution board.">
+	<meta property="og:url" content="https://johnanluca02.github.io/project_byte.html">
+	<meta property="og:image" content="https://johnanluca02.github.io/images/byte_index_card.jpg">
+	<link rel="icon" href="favicon.svg" type="image/svg+xml">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -13,12 +20,15 @@
 
 <header class="page-head">
 	<div>
-		<a href="index.html#bark-projects">Back to BARK projects</a>
-		<h1>BYTE</h1>
-		<p>High-current distribution and pre-charge systems for mobile robotics</p>
-		<div class="role">Project leader and hardware designer</div>
-		<div class="period">2026 to now</div>
-		<ul class="tags"><li class="domain">Electronics</li><li>PCB Design</li><li>Power Electronics</li></ul>
+		<div>
+			<a href="index.html#bark-projects">Back to BARK projects</a>
+			<h1>BYTE</h1>
+			<p>A quadruped robot with custom power and communication electronics</p>
+			<div class="role">Project leader and hardware designer</div>
+			<div class="period">2026 to now</div>
+			<ul class="tags"><li class="domain">Electronics</li><li>PCB Design</li><li>Power Electronics</li><li>Firmware</li><li>CAN</li><li>Signal Integrity</li></ul>
+		</div>
+		<img src="images/byte_index_card.jpg" width="1200" height="900" alt="BYTE V2, the quadruped robot, seen from above">
 	</div>
 </header>
 
@@ -27,8 +37,8 @@
 	<section>
 		<div class="prose">
 			<h2>Overview</h2>
-			<p>Led the BARK team in the development of a quadruped robot called <em>BYTE</em>. Served as Project Leader (PL) with full project oversight, while personally designing the Pre-Charge Circuit and PDB to manage high-current distribution and inrush current protection.</p>
-			<p>The core challenge involved managing extreme power spikes and protecting sensitive embedded electronics during startup sequences. Both boards were designed from scratch to handle heavy loads, ensuring safe operation and mitigating inrush currents that could degrade the battery management system.</p>
+			<p>Led the BARK team in the development of a quadruped robot called <em>BYTE</em>. Served as Project Leader (PL) with full project oversight, while designing the pre-charge circuit and its firmware, the communication boards and, with teammates, the power distribution board.</p>
+			<p>The challenge is to power twelve actuators from one battery without damaging anything at switch-on, and to talk to all of them fast enough to control the legs. Each of those problems became a board, described below.</p>
 		</div>
 
 		<figure class="radar-figure">
@@ -46,11 +56,11 @@
 				<line class="radar-spoke" x1="170.0" y1="135.0" x2="170.0" y2="40.0"/>
 				<line class="radar-spoke" x1="170.0" y1="135.0" x2="252.3" y2="182.5"/>
 				<line class="radar-spoke" x1="170.0" y1="135.0" x2="87.7" y2="182.5"/>
-				<polygon class="radar-area radar-contribution" points="170.0,87.5 244.0,177.8 145.3,149.2"/>
+				<polygon class="radar-area radar-contribution" points="170.0,87.5 244.0,177.8 128.9,158.8"/>
 				<polygon class="radar-area radar-difficulty" points="170.0,49.5 244.0,177.8 96.0,177.8"/>
 				<circle class="radar-dot radar-contribution" cx="170.0" cy="87.5" r="4"/>
 				<circle class="radar-dot radar-contribution" cx="244.0" cy="177.8" r="4"/>
-				<circle class="radar-dot radar-contribution" cx="145.3" cy="149.2" r="4"/>
+				<circle class="radar-dot radar-contribution" cx="128.9" cy="158.8" r="4"/>
 				<circle class="radar-dot radar-difficulty" cx="170.0" cy="49.5" r="4"/>
 				<circle class="radar-dot radar-difficulty" cx="244.0" cy="177.8" r="4"/>
 				<circle class="radar-dot radar-difficulty" cx="96.0" cy="177.8" r="4"/>
@@ -69,41 +79,237 @@
 				<tbody>
 					<tr><th scope="row">Mechanics</th><td>5</td><td>9</td></tr>
 					<tr><th scope="row">Electronics</th><td>9</td><td>9</td></tr>
-					<tr><th scope="row">Software</th><td>3</td><td>9</td></tr>
+					<tr><th scope="row">Software</th><td>5</td><td>9</td></tr>
 				</tbody>
 			</table>
 		</figure>
 	</section>
 
 	<section>
-		<h2>Gallery</h2>
-		<div class="gallery-grid">
-
-			<img src="images/PDB_clean.png" alt="Power Distribution Board (PDB) layout" class="gallery-item">
-
-			<img src="images/Good_Boy_Limiter_3D.png" alt="Good Boy Limiter pre-charge board, 3D render" class="gallery-item">
-
-			<img src="images/render_GBL.png" alt="Good Boy Limiter pre-charge board, layout view" class="gallery-item">
-
-			<figure class="gallery-figure">
-				<!-- TODO: didascalia dedotta dal render, controlla che descriva la board. -->
-				<img src="images/BYTE_SPIne.png" loading="lazy" alt="BYTE SPIne board, 3D render: four CAN channels with SWD headers, USB-C and ribbon connectors" class="gallery-item">
-				<figcaption class="gallery-caption">BYTE SPIne v1.0: four independent CAN channels, each with its own microcontroller and SWD header, plus USB-C and ribbon connectors.</figcaption>
+		<h2>BYTE V2</h2>
+		<div class="shots">
+			<figure class="shot" style="--r:0.75">
+				<a href="images/byte_v2_assembled.jpg"><img src="images/byte_v2_assembled.jpg" width="1200" height="1600" loading="lazy" alt="BYTE V2 fully assembled, seen from above: battery and emergency stop on top, power electronics in the open frame"></a>
 			</figure>
+			<figure class="shot" style="--r:1.333">
+				<a href="images/byte_v2_bench.jpg"><img src="images/byte_v2_bench.jpg" width="1440" height="1080" loading="lazy" alt="BYTE V2 upside down on a workbench with its four legs pointing up"></a>
+				<figcaption class="gallery-caption">BYTE V2 on the workbench, legs up. The background has been blurred.</figcaption>
+			</figure>
+		</div>
+		<div class="shots">
+			<figure class="shot" style="--r:0.8">
+				<video controls preload="none" playsinline width="720" height="900" poster="videos/byte_v2_single_leg.jpg">
+					<source src="videos/byte_v2_single_leg.mp4" type="video/mp4">
+					Your browser does not support the video tag.
+				</video>
+				<figcaption class="gallery-caption">First motion test: a single leg.</figcaption>
+			</figure>
+			<figure class="shot" style="--r:1.778">
+				<video controls preload="none" playsinline width="1280" height="720" poster="videos/byte_v2_four_legs.jpg">
+					<source src="videos/byte_v2_four_legs.mp4" type="video/mp4">
+					Your browser does not support the video tag.
+				</video>
+				<figcaption class="gallery-caption">All four legs moving together.</figcaption>
+			</figure>
+		</div>
+	</section>
 
-			<img src="images/byte_assembled.jpg" width="555" height="1200" loading="lazy"
-				 alt="The assembled BYTE quadruped standing on the lab floor, its frame and wiring visible"
-				 class="gallery-item gallery-item--portrait">
+	<section id="electronics">
+		<div class="two-col">
+			<div class="prose">
+				<h2>Electronics</h2>
+				<p>BYTE has twelve actuators, three per leg, and an NVIDIA Jetson Orin Nano as its main computer. Four boards connect them to each other and to the battery: two handle the power, two handle the data.</p>
+				<p>Schematics, layouts, firmware, simulations and reports are all public.</p>
+				<p class="reach"><a href="https://github.com/JohnanLuca02/BYTE_Electronics" target="_blank" rel="noopener">BYTE_Electronics on GitHub</a></p>
+			</div>
+		<div class="shots">
+			<figure class="shot" style="--r:0.75">
+				<a href="images/byte_v2_electronics.jpg"><img src="images/byte_v2_electronics.jpg" width="1200" height="1600" loading="lazy" alt="Two green power distribution boards and the black pre-charge board mounted in the BYTE V2 frame"></a>
+				<figcaption class="gallery-caption">Two power distribution boards and the pre-charge board inside the BYTE V2 frame.</figcaption>
+			</figure>
+		</div>
+		</div>
+		<div class="chain">
+			<h3>Power</h3>
+			<ol>
+				<li><b>Battery</b><span>LiPo, 6S or 12S</span></li>
+				<li><a href="#gbl">Good Boy Limiter</a><span>pre-charge and main switch</span></li>
+				<li><a href="#pdb">4 PDBs</a><span>one per leg</span></li>
+				<li><b>12 actuators</b><span>3 per leg</span></li>
+			</ol>
+			<h3>Data</h3>
+			<ol>
+				<li><b>Jetson Orin Nano</b><span>main computer</span></li>
+				<li><a href="#spine">BYTE SPIne</a><span>USB / SPI to CAN</span></li>
+				<li><b>4 CAN buses</b><span>1 Mbit/s, one per leg</span></li>
+				<li><b>12 actuators</b><span>3 per bus</span></li>
+			</ol>
+			<h3>Sensors</h3>
+			<ol>
+				<li><b>Jetson Orin Nano</b><span>unused header pins</span></li>
+				<li><a href="#rib">BYTE Rib</a><span>plugs onto the SPIne</span></li>
+				<li><b>IMU</b><span>on I2C, other ports free</span></li>
+			</ol>
+		</div>
+	</section>
 
-			<figure class="gallery-figure">
-				<!-- TODO: didascalia dedotta dal nome del file, controlla che descriva il clip. -->
-				<video class="gallery-item gallery-item--portrait" controls preload="metadata" playsinline>
+	<section id="gbl">
+		<div class="two-col">
+			<div class="prose">
+				<h2>Good Boy Limiter</h2>
+				<p>The four power distribution boards put 7.9&nbsp;mF of capacitors on the battery line. Connected directly to 48&nbsp;V, they would draw an inrush current strong enough to weld the contacts of a relay.</p>
+				<p>The Good Boy Limiter charges them first through a 50&nbsp;&Omega; resistor, using a MOSFET driven by an LM5069 hot-swap controller. Only then does it close the relay that carries the full current.</p>
+				<p>I also wrote its firmware for the on-board ESP32-S3. It watches the voltage of all four boards and stops on a short circuit, a mismatch or a timeout. At switch-off it asks the Jetson to shut down first, then opens the relay without drawing an arc.</p>
+			</div>
+			<dl class="facts">
+				<dt>Load</dt><dd>7.9 mF, 24 capacitors</dd>
+				<dt>Peak current</dt><dd>0.96 A at 48 V</dd>
+				<dt>Time constant</dt><dd>0.4 s</dd>
+				<dt>Firmware</dt><dd>C, ESP-IDF, with a log kept in flash</dd>
+				<dt>Tools</dt><dd>KiCad, LTspice</dd>
+			</dl>
+		</div>
+		<div class="shots">
+			<figure class="shot shot--board" style="--r:1.3">
+				<a href="images/Good_Boy_Limiter_3D.png"><img src="images/Good_Boy_Limiter_3D.png" width="849" height="652" loading="lazy" alt="Good Boy Limiter pre-charge board, 3D render"></a>
+				<figcaption class="gallery-caption">Good Boy Limiter v1, 3D render.</figcaption>
+			</figure>
+			<figure class="shot shot--board" style="--r:1.3">
+				<a href="images/render_GBL.png"><img src="images/render_GBL.png" width="795" height="658" loading="lazy" alt="Good Boy Limiter pre-charge board, seen from above"></a>
+				<figcaption class="gallery-caption">The same board from above.</figcaption>
+			</figure>
+		</div>
+		<div class="prose lesson">
+			<h3>What the robot taught me</h3>
+			<p>Version 1 charges the four boards correctly on their own. With all twelve motor drivers connected it stalls at about 5&nbsp;V: the drivers start drawing power before the line is charged, and at 24&nbsp;V the resistor can deliver 2.9&nbsp;W at most.</p>
+			<p>Bench tests, adding one load at a time, led to the cause. The robot now runs on a 6S battery with a temporary firmware. For version 2.0 I have specified a different approach: no resistor, with the hot-swap controller limiting the current through a MOSFET chosen for linear operation.</p>
+			<p><a href="https://github.com/JohnanLuca02/BYTE_Electronics/blob/main/Good_Boy_Limiter/GBL_Documentation/GBL_Documentation.pdf" target="_blank" rel="noopener">Read the full report (PDF)</a></p>
+		</div>
+	</section>
+
+	<section id="pdb">
+		<div class="two-col">
+			<div class="prose">
+				<h2>Power distribution board</h2>
+				<p>Each leg has its own board. It takes the battery line, holds the bulk capacitors that supply the current peaks of the motors, and feeds the three actuators of that leg. I led its design, together with teammates, and routed the board.</p>
+				<p>It has two battery inputs in series, for two 6S packs: 44.4&nbsp;V nominal, with a 22.2&nbsp;V tap. A sensing output lets the Good Boy Limiter read its voltage.</p>
+			<dl class="facts">
+				<dt>Capacitors</dt><dd>6 &times; 330 &micro;F per board</dd>
+				<dt>Outputs</dt><dd>3 actuators, 24 V tap</dd>
+				<dt>Tools</dt><dd>KiCad, EasyEDA</dd>
+			</dl>
+			</div>
+		<div class="shots">
+			<figure class="shot" style="--r:1.469">
+				<a href="images/PDB_clean.png"><img src="images/PDB_clean.png" width="956" height="651" loading="lazy" alt="Power distribution board, 3D render"></a>
+				<figcaption class="gallery-caption">Power distribution board (PDB), 3D render.</figcaption>
+			</figure>
+		</div>
+		</div>
+	</section>
+
+	<section id="spine">
+		<div class="two-col">
+			<div class="prose">
+				<h2>BYTE SPIne</h2>
+				<p>The SPIne is the link between the Jetson and the twelve actuators. It creates four independent CAN buses, one per leg, each with its own STM32 microcontroller and transceiver. Splitting the legs is what makes a 1&nbsp;kHz control loop possible: a single leg already fills 67 to 81% of its bus.</p>
+				<p>The same board works in two ways. Over USB, each channel shows up in Linux as a standard CAN interface, so the robot could run right away: this mode is validated, and it is the one BYTE uses today. Over SPI, the microcontrollers would run the fast loop themselves: the board is designed for it, but this mode has not been used or tested yet.</p>
+			</div>
+			<dl class="facts">
+				<dt>MCU</dt><dd>4 &times; STM32F072</dd>
+				<dt>Transceiver</dt><dd>TCAN1042HV, &plusmn;58 V bus fault protection</dd>
+				<dt>PCB</dt><dd>4 layers, 108 &times; 73 mm</dd>
+				<dt>USB pairs</dt><dd>90.2 &Omega; simulated, 90 &Omega; target</dd>
+				<dt>Tools</dt><dd>Altium Designer</dd>
+			</dl>
+		</div>
+		<div class="shots">
+			<figure class="shot" style="--r:1.391">
+				<a href="images/BYTE_SPIne.png"><img src="images/BYTE_SPIne.png" width="1408" height="1012" loading="lazy" alt="BYTE SPIne board, 3D render: four CAN channels with SWD headers, USB-C and ribbon connectors"></a>
+				<figcaption class="gallery-caption">BYTE SPIne v1.0: four CAN channels side by side, each with its own SWD header.</figcaption>
+			</figure>
+			<figure class="shot" style="--r:1.533">
+				<svg class="wave" viewBox="0 0 460 300" role="img" aria-label="Simulated SPI clock at the microcontroller over 40 nanoseconds. Without a series resistor the first ring drops to 2.09 volts, below the 2.31 volt threshold; with 33 ohms it stays above 2.79 volts.">
+					<line class="wave-grid" x1="44" x2="444" y1="250" y2="250"/><text class="wave-tick" x="36" y="254" text-anchor="end">0</text>
+					<line class="wave-grid" x1="44" x2="444" y1="206" y2="206"/><text class="wave-tick" x="36" y="210" text-anchor="end">1</text>
+					<line class="wave-grid" x1="44" x2="444" y1="162" y2="162"/><text class="wave-tick" x="36" y="166" text-anchor="end">2</text>
+					<line class="wave-grid" x1="44" x2="444" y1="118" y2="118"/><text class="wave-tick" x="36" y="122" text-anchor="end">3</text>
+					<line class="wave-grid" x1="44" x2="444" y1="74" y2="74"/><text class="wave-tick" x="36" y="78" text-anchor="end">4</text>
+					<line class="wave-grid" x1="44" x2="444" y1="30" y2="30"/><text class="wave-tick" x="36" y="34" text-anchor="end">5</text>
+					<text class="wave-tick" x="44" y="268" text-anchor="middle">10</text>
+					<text class="wave-tick" x="144" y="268" text-anchor="middle">20</text>
+					<text class="wave-tick" x="244" y="268" text-anchor="middle">30</text>
+					<text class="wave-tick" x="344" y="268" text-anchor="middle">40</text>
+					<text class="wave-tick" x="444" y="268" text-anchor="middle">50</text>
+					<rect class="wave-band" x="44" width="400" y="148.4" height="58.1"/>
+					<text class="wave-note" x="440" y="182" text-anchor="end">undefined logic level</text>
+					<path class="wave-line wave-off" d="M52.0,249.8 54.0,249.2 56.0,247.3 58.0,241.9 60.0,230.1 62.0,210.5 66.0,153.0 70.0,92.8 72.0,67.8 74.0,49.2 76.0,37.8 78.0,34.0 80.0,37.8 82.0,48.3 84.0,63.6 92.0,136.5 94.0,148.6 96.0,156.0 98.0,158.1 100.0,155.0 102.0,147.5 104.0,136.6 112.0,83.7 114.0,74.3 116.0,68.2 118.0,65.7 120.0,66.9 122.0,71.4 124.0,78.8 128.0,98.5 132.0,118.9 134.0,127.0 136.0,132.9 138.0,136.1 140.0,136.3 142.0,133.7 144.0,128.5 146.0,121.3 154.0,87.2 156.0,81.2 158.0,77.5 160.0,76.4 162.0,78.0 164.0,82.1 166.0,88.2 170.0,104.4 174.0,120.5 176.0,126.5 178.0,130.4 180.0,131.8 182.0,130.6 184.0,126.8 186.0,120.9 194.0,89.2 196.0,83.3 198.0,79.5 200.0,78.3 202.0,79.8 204.0,83.8 206.0,89.9 210.0,105.9 214.0,121.3 216.0,126.9 218.0,130.1 220.0,130.8 222.0,128.7 224.0,124.2 226.0,117.7 234.0,86.8 236.0,81.9 238.0,79.4 240.0,79.6 242.0,82.4 244.0,87.5 246.0,94.4 252.0,118.1 254.0,124.3 256.0,128.3 258.0,129.9 260.0,128.8 262.0,125.2 264.0,119.4 268.0,104.2 272.0,89.3 274.0,84.0 276.0,80.9 278.0,80.4 280.0,82.5 282.0,86.9 284.0,93.2 292.0,122.2 294.0,126.5 296.0,128.5 298.0,128.0 300.0,125.0 302.0,119.9 306.0,105.6 310.0,91.2 312.0,85.9 314.0,82.6 316.0,81.7 318.0,83.3 320.0,87.1 322.0,92.8 330.0,120.3 332.0,124.7 334.0,126.9 336.0,126.7 338.0,124.2 340.0,119.6 344.0,106.5 348.0,92.9 350.0,87.7 352.0,84.4 354.0,83.3 356.0,84.5 358.0,87.8 360.0,93.0 368.0,118.7 370.0,122.9 372.0,125.2 374.0,125.3 376.0,123.1 378.0,119.1 380.0,113.5 386.0,94.3 388.0,89.4 390.0,86.1 392.0,84.9 394.0,85.8 396.0,88.7 398.0,93.3 402.0,105.5 406.0,117.2 408.0,121.3 410.0,123.5 412.0,123.8 414.0,122.0 416.0,118.4 418.0,113.4 424.0,95.6 426.0,90.9 428.0,87.7 430.0,86.4 432.0,87.1 434.0,89.6 436.0,93.8 440.0,104.9 444.0,115.8"/>
+					<path class="wave-line wave-on" d="M53.2,249.7 54.9,249.2 56.5,247.8 58.2,244.5 59.8,237.8 61.5,226.8 64.8,193.1 71.4,122.2 73.1,107.3 74.7,95.0 76.4,85.1 78.1,77.4 79.7,72.3 81.4,69.7 83.0,69.6 84.7,71.4 86.3,74.8 88.0,79.7 91.3,92.3 96.3,112.1 97.9,117.6 99.6,122.1 101.2,125.2 102.9,126.9 104.5,127.2 106.2,126.2 107.8,123.8 109.5,120.3 112.8,110.9 117.8,96.1 119.4,92.3 121.1,89.4 122.7,87.8 124.4,87.4 126.0,88.2 127.7,90.3 129.4,93.4 132.7,101.6 136.0,110.4 137.6,114.2 139.3,117.2 140.9,119.2 142.6,120.1 144.3,119.8 145.9,118.4 147.6,116.0 150.9,108.8 155.8,97.0 157.5,94.0 159.1,91.8 160.8,90.7 162.4,90.7 164.1,91.7 165.8,93.8 169.1,100.3 174.0,111.6 175.7,114.6 177.3,116.8 179.0,118.1 180.7,118.4 182.3,117.6 184.0,115.8 185.6,113.2 188.9,106.2 192.2,99.0 193.9,96.0 195.6,93.6 197.2,92.2 198.9,91.7 200.5,92.3 202.2,93.8 203.8,96.2 207.1,102.7 212.1,112.8 213.8,115.2 215.4,116.8 217.1,117.4 218.7,117.1 220.4,115.8 222.0,113.7 225.3,107.6 230.3,97.7 232.0,95.2 233.6,93.5 235.3,92.7 236.9,92.8 238.6,93.9 240.2,95.8 243.5,101.5 248.5,111.1 250.2,113.6 251.8,115.4 253.5,116.4 255.1,116.5 256.8,115.7 258.4,114.0 261.8,108.7 266.7,99.3 268.4,96.8 270.0,94.9 271.7,93.7 273.3,93.5 275.0,94.1 276.6,95.6 278.3,97.7 281.6,103.4 284.9,109.5 286.6,112.1 288.2,114.1 289.9,115.3 291.5,115.8 293.2,115.4 294.9,114.1 296.5,112.2 299.8,106.8 304.8,98.3 306.4,96.2 308.1,94.9 309.7,94.3 311.4,94.5 313.0,95.5 314.7,97.3 318.0,102.3 323.0,110.6 324.6,112.7 326.3,114.2 327.9,114.9 329.6,114.9 331.3,114.1 332.9,112.5 336.2,107.8 341.2,99.7 342.8,97.6 344.5,96.0 346.1,95.1 347.8,95.0 349.5,95.7 351.1,97.0 354.4,101.4 361.0,111.4 362.7,113.1 364.4,114.0 366.0,114.3 367.7,113.8 369.3,112.7 372.6,108.7 379.3,98.9 380.9,97.2 382.6,96.1 384.2,95.6 385.9,95.9 387.5,96.9 389.2,98.5 392.5,103.0 397.5,110.1 399.1,111.9 400.8,113.1 402.4,113.6 404.1,113.5 405.7,112.7 407.4,111.3 410.7,107.1 415.7,100.1 417.3,98.3 419.0,97.0 420.6,96.3 422.3,96.3 423.9,97.0 425.6,98.3 428.9,102.1 433.9,108.9 437.2,112.1 438.8,112.9 440.5,113.0 442.1,112.5 443.8,111.4"/>
+					<circle class="wave-dot-off" cx="98.0" cy="158.0" r="4"/><text class="wave-label" x="106" y="174">2.09 V</text>
+					<text class="wave-tick" x="36" y="16" text-anchor="end">V</text><text class="wave-tick" x="444" y="290" text-anchor="end">Time (ns)</text>
+				</svg>
+				<figcaption class="gallery-caption"><span class="wave-key wave-key-off"></span>no resistor &emsp;<span class="wave-key wave-key-on"></span>33&nbsp;&Omega; in series. Simulated SPI clock at the microcontroller.</figcaption>
+			</figure>
+		</div>
+		<div class="prose lesson">
+			<h3>A resistor found by simulation</h3>
+			<p>I had assumed the SPI lines were too short to need termination. A signal integrity simulation of the routed board showed otherwise: the clock rang down to 2.09&nbsp;V, below the 2.31&nbsp;V the microcontroller needs to read a high level. A 33&nbsp;&Omega; series resistor on each clock line brings that to 2.79&nbsp;V, so I added it to the layout.</p>
+			<p><a href="https://github.com/JohnanLuca02/BYTE_Electronics/blob/main/BYTE_SPIne/Documentation/BYTE_SPIne_Documentation.pdf" target="_blank" rel="noopener">Design report (PDF)</a></p>
+			<p><a href="https://github.com/JohnanLuca02/BYTE_Electronics/blob/main/BYTE_SPIne/Documentation/BYTE_SPIne_SI_Simulation.pdf" target="_blank" rel="noopener">Signal integrity report (PDF)</a></p>
+		</div>
+	</section>
+
+	<section id="rib" class="two-col">
+		<div class="prose">
+			<h2>BYTE Rib</h2>
+			<p>The SPIne uses most of the Jetson header. The Rib plugs on top of it, without cables, and turns the remaining pins into ready-to-use sensor connectors: two I2C buses, UART, I2S and two GPIOs, all protected against electrostatic discharge.</p>
+			<p>Version 1.0 is mounted on the robot with an IMU connected over I2C, and has shown no problems so far.</p>
+			<dl class="facts">
+				<dt>PCB</dt><dd>2 layers, 38 &times; 73 mm</dd>
+				<dt>Protection</dt><dd>4 TVS arrays</dd>
+				<dt>Tools</dt><dd>Altium Designer</dd>
+			</dl>
+			<p><a href="https://github.com/JohnanLuca02/BYTE_Electronics/blob/main/BYTE_Rib/Documentation/BYTE_Rib_Documentation.pdf" target="_blank" rel="noopener">Documentation (PDF)</a></p>
+		</div>
+		<div class="shots">
+			<figure class="shot shot--board" style="--r:0.56">
+				<a href="images/BYTE_Rib.png"><img src="images/BYTE_Rib.png" width="614" height="1181" loading="lazy" alt="BYTE Rib board, 3D render from above: sensor connectors on both sides and the header that plugs into the SPIne"></a>
+				<figcaption class="gallery-caption">BYTE Rib v1.0, 3D render.</figcaption>
+			</figure>
+		</div>
+	</section>
+
+	<section id="test-leg" class="two-col">
+		<div class="prose">
+			<h2>Single-leg test bench</h2>
+			<p>A bench for testing one leg on its own. My part was the electronics, including its power scheme. The mechanics and the structure were made by teammates.</p>
+			<p><a href="https://github.com/JohnanLuca02/BYTE_Electronics/blob/main/BYTE_TestLeg_Power_Scheme/BYTE-Test%20Leg_Power_Scheme.pdf" target="_blank" rel="noopener">Power scheme (PDF)</a></p>
+		</div>
+		<div class="shots">
+			<figure class="shot" style="--r:0.75">
+				<a href="images/byte_test_leg.jpg"><img src="images/byte_test_leg.jpg" width="1200" height="1600" loading="lazy" alt="A single robot leg hanging from an aluminium test frame, with its electronics and an emergency stop on top"></a>
+				<figcaption class="gallery-caption">The test bench, with the electronics on top.</figcaption>
+			</figure>
+		</div>
+	</section>
+
+	<section>
+		<div class="prose">
+			<h2>BYTE V1</h2>
+			<p>The first version of the robot. In the stress test we push down on it while it stands, for two reasons: to check that the structure holds, and to monitor the current draw and see whether the power distribution boards behave as expected.</p>
+		</div>
+		<div class="shots">
+			<figure class="shot" style="--r:1.361">
+				<a href="images/byte_v1_standing.jpg"><img src="images/byte_v1_standing.jpg" width="1463" height="1075" loading="lazy" alt="BYTE V1 standing on its four legs, seen from the side, with red and yellow 3D-printed parts and exposed wiring"></a>
+				<figcaption class="gallery-caption">BYTE V1, standing.</figcaption>
+			</figure>
+			<figure class="shot" style="--r:0.562">
+				<video controls preload="none" playsinline width="720" height="1280" poster="videos/byte_stress_test.jpg">
 					<source src="videos/byte_stress_test.mp4" type="video/mp4">
 					Your browser does not support the video tag.
 				</video>
-				<figcaption class="gallery-caption">Stress test of the power distribution board under load.</figcaption>
+				<figcaption class="gallery-caption">Mechanical and electrical stress test.</figcaption>
 			</figure>
-
 		</div>
 	</section>
 

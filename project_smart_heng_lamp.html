@@ -4,6 +4,13 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Smart Heng Lamp | Johnan Luca</title>
+	<meta name="description" content="Smart Heng Lamp: a smart lamp with a touchscreen, weather, alarm and programmable LED effects.">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="Smart Heng Lamp | Johnan Luca">
+	<meta property="og:description" content="Smart Heng Lamp: a smart lamp with a touchscreen, weather, alarm and programmable LED effects.">
+	<meta property="og:url" content="https://johnanluca02.github.io/project_smart_heng_lamp.html">
+	<meta property="og:image" content="https://johnanluca02.github.io/images/smart_heng_lamp_index_card.jpg">
+	<link rel="icon" href="favicon.svg" type="image/svg+xml">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -13,11 +20,14 @@
 
 <header class="page-head">
 	<div>
-		<a href="index.html#personal-projects">Back to personal projects</a>
-		<h1>Smart Heng Lamp</h1>
-		<p>Smart lighting solution</p>
-		<div class="role">Solo developer</div>
-		<ul class="tags"><li class="domain">Software</li><li>C</li><li>RTOS</li><li>Embedded Systems</li></ul>
+		<div>
+			<a href="index.html#personal-projects">Back to personal projects</a>
+			<h1>Smart Heng Lamp</h1>
+			<p>A touchscreen balance lamp built on an ESP32-S3</p>
+			<div class="role">Solo developer</div>
+			<ul class="tags"><li class="domain">Software</li><li>C</li><li>RTOS</li><li>ESP32-S3</li><li>Embedded Systems</li></ul>
+		</div>
+		<img src="images/smart_heng_lamp_index_card.jpg" width="1140" height="660" alt="Smart Heng Lamp: the balance lamp lit, with the custom base and its screen showing the clock">
 	</div>
 </header>
 
@@ -26,8 +36,9 @@
 	<section>
 		<div class="prose">
 			<h2>Overview</h2>
-			<!-- TODO: qui va il racconto tecnico del progetto (nel sito vecchio era "COMING SOON"). -->
-			<p>Developed a smart lamp with Bluetooth connectivity and programmable LED effects.</p>
+			<p>Developed a smart lamp with a touchscreen base. Over Wi-Fi it shows the time and the weather; it also has an alarm with selectable sounds, and controls for the colour, brightness and effects of the LED ring.</p>
+			<p>It runs on an ESP32-S3 with a 2.8-inch Waveshare touchscreen and speakers. The light is switched by the magnets themselves: when they meet, they pull a mechanical switch that closes the circuit to ground and signals the ESP32.</p>
+			<p>The software was the hardest part, the weather feature above all: getting it to work without using too much of the memory available on an embedded device.</p>
 		</div>
 
 		<figure class="radar-figure">
@@ -69,19 +80,19 @@
 
 	<section>
 		<h2>Gallery</h2>
-		<div class="gallery-grid">
-
-			<!-- Scatto verticale: gallery-item--portrait lo mostra per intero. -->
-			<img src="images/smart_heng_lamp_full.jpg" width="1000" height="1333" loading="lazy"
-				 alt="The finished Smart Heng Lamp switched on: the magnetically balanced arms hold the lit ring, above the custom base whose screen shows the clock"
-				 class="gallery-item gallery-item--portrait">
-
-			<!-- TODO: replace with images/smart_heng_lamp_render.jpg once available -->
-
-			<!-- TODO: replace with images/smart_heng_lamp_schematic.jpg once available -->
-
-			<!-- TODO: replace with a <video> tag pointing to videos/smart_heng_lamp_demo.mp4 once available -->
-
+		<!-- TODO: replace with images/smart_heng_lamp_render.jpg once available -->
+		<!-- TODO: replace with images/smart_heng_lamp_schematic.jpg once available -->
+		<div class="shots">
+			<figure class="shot" style="--r:0.75">
+				<a href="images/smart_heng_lamp_full.jpg"><img src="images/smart_heng_lamp_full.jpg" width="1000" height="1333" loading="lazy" alt="The finished Smart Heng Lamp switched on: the magnetically balanced arms hold the lit ring, above the custom base whose screen shows the clock"></a>
+			</figure>
+			<figure class="shot" style="--r:0.563">
+				<video controls preload="none" playsinline width="320" height="568" poster="videos/smart_heng_lamp_demo.jpg">
+					<source src="videos/smart_heng_lamp_demo.mp4" type="video/mp4">
+					Your browser does not support the video tag.
+				</video>
+				<figcaption class="gallery-caption">Weather, alarm and LED controls on the touchscreen, then the LED colours and effects.</figcaption>
+			</figure>
 		</div>
 	</section>
 

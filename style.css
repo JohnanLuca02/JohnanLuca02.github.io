@@ -77,13 +77,15 @@ img, video { max-width: 100%; }
 
 /* ---------- Testata delle pagine di dettaglio ---------- */
 .page-head { padding: 2rem 1.5rem 2.5rem; background: var(--mask-deep); }
-.page-head > div { max-width: 1072px; margin: 0 auto; }
+.page-head > div { max-width: 1072px; margin: 0 auto; display: grid; grid-template-columns: 1fr minmax(0, 440px); gap: 2.5rem; align-items: center; }
+.page-head img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; clip-path: var(--chamfer); }
 .page-head h1 { margin: 1.25rem 0 .5rem; font-size: clamp(2.2rem, 5vw, 3.25rem); font-weight: 700; }
 .page-head p { margin: 0 0 .75rem; max-width: 60ch; font-size: 1.1rem; }
 
 /* ---------- Blocchi condivisi ---------- */
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
 .prose p { margin: 0 0 1rem; max-width: 62ch; }
+.prose h3 { margin: 2rem 0 .75rem; font-size: 1.25rem; font-weight: 500; line-height: 1.25; color: var(--gold); }
 .note { margin: -1rem 0 1.5rem; color: var(--tin); font-size: .95rem; }
 .role { margin: .3rem 0 .1rem; color: var(--gold); font-size: .9rem; }
 .period { margin: 0 0 .8rem; color: var(--tin); font-size: .85rem; }
@@ -129,6 +131,15 @@ img, video { max-width: 100%; }
 .card > div { padding: 1.25rem 1.25rem 1.75rem; }
 .card h3 { font-size: 1.6rem; font-weight: 700; }
 .card p { margin: 0; font-size: .95rem; }
+/* Righe con meno di tre card: riempiono comunque la larghezza. */
+@media (min-width: 861px) {
+	.cards:has(> .card:nth-child(2):last-child) { grid-template-columns: 1fr 1fr; }
+	.card:only-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+	.card:only-child > div { padding: 2rem; }
+}
+.card img { transition: transform .4s ease; }
+.card:hover img { transform: scale(1.03); }
+.card > div { position: relative; background: var(--mask-deep); }
 .card:hover h3 { text-decoration: underline; text-decoration-color: var(--gold); }
 
 /* ---------- Pagine di dettaglio ---------- */
@@ -174,26 +185,75 @@ img, video { max-width: 100%; }
 .radar-table tbody th { text-align: left; font-family: 'Chakra Petch', sans-serif; font-weight: 500; color: var(--gold); }
 .radar-table tbody td { font-variant-numeric: tabular-nums; }
 
-/* Galleria: stesso layout del sito vecchio. Celle da 250px in cover; gli scatti
-   verticali (--portrait) hanno una cella piu' alta e stanno dentro interi. */
-.gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; align-items: start; }
-.gallery-item { display: block; width: 100%; height: 250px; object-fit: cover; background: var(--mask-deep); border: 1px solid var(--trace); transition: transform .3s ease; }
-.gallery-item:hover { transform: scale(1.02); }
-.gallery-item--portrait { height: 460px; object-fit: contain; }
-.gallery-figure { margin: 0; display: flex; flex-direction: column; }
-.gallery-caption { margin-top: 10px; font-size: .9rem; line-height: 1.45; color: var(--tin); }
+/* Galleria a righe: ogni .shot dichiara il suo rapporto larghezza/altezza in --r,
+   cosi' gli scatti di una riga hanno tutti la stessa altezza, senza tagli ne' bande
+   vuote. Il max-width limita l'altezza di una riga a 560px. */
+.shots { display: flex; gap: 1.25rem; align-items: flex-start; }
+.shots + .shots { margin-top: 1.75rem; }
+.shot { flex: var(--r) 1 0; min-width: 0; max-width: calc(var(--r) * 560px); margin: 0; }
+.shot a { display: block; }
+.shot img, .shot video { display: block; width: 100%; height: auto; aspect-ratio: var(--r); object-fit: cover; background: var(--mask-deep); clip-path: var(--chamfer); }
+/* Render di schede con sfondo trasparente: intere, con un margine attorno. */
+.shot--board img { object-fit: contain; padding: 1.1rem; }
+.shot a:hover img { filter: brightness(1.08); }
+/* clip-path taglierebbe il contorno del focus: lo si disegna sul link. */
+.shot a:focus-visible { outline-offset: 4px; }
+.gallery-caption { margin-top: .6rem; padding-left: .7rem; border-left: 3px solid var(--gold); font-size: .9rem; line-height: 1.45; color: var(--tin); }
+
+/* ---------- Pagina BYTE: schema a blocchi, note, forma d'onda ---------- */
+.two-col > .facts { margin: 0; padding: 1.5rem; background: var(--mask-deep); clip-path: var(--chamfer); align-content: start; }
+.two-col > .shots { justify-content: flex-end; }
+.two-col + .shots, .two-col + .chain { margin-top: 2rem; }
+.lesson { margin-top: 2rem; padding-left: 1.25rem; border-left: 6px solid var(--trace); }
+.lesson h3, .prose h3:first-child { margin-top: 0; }
+.chain { display: grid; grid-template-columns: auto 1fr; gap: 1rem 1.5rem; align-items: center; padding: 1.75rem 1.5rem; background: var(--mask-deep); clip-path: var(--chamfer); }
+.chain h3 { font-size: 1rem; font-weight: 500; color: var(--gold); }
+.chain ol { display: flex; gap: 2.25rem; margin: 0; padding: 0; list-style: none; }
+.chain li { position: relative; flex: 1 1 0; padding: .6rem .8rem; background: var(--mask); border: 2px solid var(--trace); line-height: 1.3; }
+.chain li:has(a) { border-color: var(--gold); }
+/* Pista e pad tra un blocco e il successivo. */
+.chain li + li::before { content: ""; position: absolute; right: calc(100% + 2px); top: calc(50% - 3px); width: 2.25rem; height: 6px; background: radial-gradient(circle at calc(100% - 5px) 50%, var(--gold) 3px, transparent 3.5px), linear-gradient(var(--trace), var(--trace)); }
+.chain b, .chain a { display: block; font-family: 'Chakra Petch', sans-serif; font-weight: 700; }
+.chain span { font-size: .85rem; color: var(--tin); }
+.wave { display: block; width: 100%; height: auto; background: var(--mask-deep); clip-path: var(--chamfer); }
+.wave-grid { stroke: var(--trace); }
+.wave-tick, .wave-note { fill: var(--tin); font-size: 12px; }
+.wave-label { fill: var(--silk); font-size: 13px; font-weight: 600; }
+.wave-band { fill: var(--tin); fill-opacity: .16; }
+.wave-line { fill: none; stroke-width: 2; stroke-linejoin: round; }
+.wave-off { stroke: var(--silk); stroke-dasharray: 5 3; }
+.wave-on { stroke: var(--gold); stroke-width: 2.5; }
+.wave-dot-off { fill: var(--silk); }
+.wave-key { display: inline-block; width: 1.4rem; margin-right: .35rem; vertical-align: middle; border-top: 3px solid var(--gold); }
+.wave-key-off { border-top: 2px dashed var(--silk); }
 
 /* ---------- Contatti ---------- */
 .contact { display: flex; flex-wrap: wrap; gap: .5rem 3rem; margin-top: 4rem; padding-top: 2rem; border-top: 6px solid var(--trace); font-size: 1.15rem; }
 
 @media (max-width: 860px) {
-	.two-col, .cards { grid-template-columns: 1fr; }
+	.two-col, .cards, .page-head > div { grid-template-columns: minmax(0, 1fr); }
 	.hero-inner { grid-template-columns: 1fr; }
 	.hero-inner > img { max-width: 190px; }
-	.radar-figure { grid-template-columns: 1fr; grid-template-areas: "caption" "legend" "chart" "table"; gap: 8px 0; }
+	.radar-figure { grid-template-columns: minmax(0, 1fr); grid-template-areas: "caption" "legend" "chart" "table"; gap: 8px 0; }
 	.radar-table { width: 100%; margin-top: 16px; }
 }
 
+@media (max-width: 860px) {
+	.two-col > .shots { justify-content: flex-start; }
+	.chain { grid-template-columns: 1fr; }
+	.chain ol { flex-direction: column; gap: 1rem; }
+	.chain ol + h3 { margin-top: 1rem; }
+	.chain li + li::before { right: auto; left: 1.5rem; top: auto; bottom: calc(100% + 2px); width: 6px; height: 1rem; background: var(--trace); }
+}
+
+/* Telefono: uno scatto per riga. */
+@media (max-width: 600px) {
+	.radar-table th, .radar-table td { padding: 7px 6px; white-space: normal; }
+	.shots { flex-direction: column; align-items: stretch; }
+	.shot { flex: none; max-width: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-	.level, .gallery-item { transition: none; }
+	.level, .card img { transition: none; }
+	.card:hover img { transform: none; }
 }

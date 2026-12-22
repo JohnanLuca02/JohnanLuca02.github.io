@@ -4,6 +4,13 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Teleoperated Robo-Arm | Johnan Luca</title>
+	<meta name="description" content="Teleoperated 5-axis robotic arm with custom electronics and control over Bluetooth.">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="Teleoperated Robo-Arm | Johnan Luca">
+	<meta property="og:description" content="Teleoperated 5-axis robotic arm with custom electronics and control over Bluetooth.">
+	<meta property="og:url" content="https://johnanluca02.github.io/project_roboarm.html">
+	<meta property="og:image" content="https://johnanluca02.github.io/images/roboarm_index_card.jpeg">
+	<link rel="icon" href="favicon.svg" type="image/svg+xml">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -13,11 +20,14 @@
 
 <header class="page-head">
 	<div>
-		<a href="index.html#personal-projects">Back to personal projects</a>
-		<h1>Teleoperated Robo-Arm</h1>
-		<p>Teleoperated 5-axis robotic arm with custom electronics and control</p>
-		<div class="role">Solo developer</div>
-		<ul class="tags"><li class="domain">Electronics</li><li class="domain">Software</li><li>C++</li><li>Bluetooth</li></ul>
+		<div>
+			<a href="index.html#personal-projects">Back to personal projects</a>
+			<h1>Teleoperated Robo-Arm</h1>
+			<p>Teleoperated 5-axis robotic arm with custom electronics and control</p>
+			<div class="role">Solo developer</div>
+			<ul class="tags"><li class="domain">Electronics</li><li class="domain">Software</li><li>C++</li><li>Bluetooth</li></ul>
+		</div>
+		<img src="images/roboarm_index_card.jpeg" width="1600" height="1200" alt="The 3D-printed five-axis robotic arm">
 	</div>
 </header>
 
@@ -69,22 +79,17 @@
 
 	<section>
 		<h2>Gallery</h2>
-		<div class="gallery-grid">
-
-			<!-- TODO: replace with images/roboarm-render.jpg once available -->
-
-			<!-- TODO: replace with the control circuit schematic once available -->
-
-			<!-- TODO: replace with a photo of the fully assembled arm once available -->
-
-			<figure class="gallery-figure">
-				<video class="gallery-item gallery-item--portrait" controls preload="metadata" playsinline>
+		<!-- TODO: replace with images/roboarm-render.jpg once available -->
+		<!-- TODO: replace with the control circuit schematic once available -->
+		<!-- TODO: replace with a photo of the fully assembled arm once available -->
+		<div class="shots">
+			<figure class="shot" style="--r:0.562">
+				<video controls preload="none" playsinline width="720" height="1280" poster="videos/roboarm_demo.jpg">
 					<source src="videos/roboarm_demo.mp4" type="video/mp4">
 					Your browser does not support the video tag.
 				</video>
 				<figcaption class="gallery-caption">The five-axis arm driven over Bluetooth from the teleoperation controller.</figcaption>
 			</figure>
-
 		</div>
 	</section>
 

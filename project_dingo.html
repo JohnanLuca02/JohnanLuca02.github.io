@@ -4,6 +4,13 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>DINGO | Johnan Luca</title>
+	<meta name="description" content="DINGO: troubleshooting a quadruped's electronics back to Stanford's open-source specifications.">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="DINGO | Johnan Luca">
+	<meta property="og:description" content="DINGO: troubleshooting a quadruped's electronics back to Stanford's open-source specifications.">
+	<meta property="og:url" content="https://johnanluca02.github.io/project_dingo.html">
+	<meta property="og:image" content="https://johnanluca02.github.io/images/dingo_index_card.jpg">
+	<link rel="icon" href="favicon.svg" type="image/svg+xml">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -13,12 +20,15 @@
 
 <header class="page-head">
 	<div>
-		<a href="index.html#bark-projects">Back to BARK projects</a>
-		<h1>DINGO</h1>
-		<p>Open-source quadruped robot platform</p>
-		<div class="role">Electronics sub-team member, promoted to team leader</div>
-		<div class="period">2024 to 2025</div>
-		<ul class="tags"><li class="domain">Electronics</li><li>Troubleshooting</li><li>Sensors</li></ul>
+		<div>
+			<a href="index.html#bark-projects">Back to BARK projects</a>
+			<h1>DINGO</h1>
+			<p>Open-source quadruped robot platform</p>
+			<div class="role">Electronics sub-team member, promoted to project leader</div>
+			<div class="period">2024 to 2025</div>
+			<ul class="tags"><li class="domain">Electronics</li><li>Troubleshooting</li><li>Sensors</li></ul>
+		</div>
+		<img src="images/dingo_index_card.jpg" width="1140" height="660" alt="DINGO head-on, its open chassis showing the electronics inside">
 	</div>
 </header>
 
@@ -28,7 +38,7 @@
 		<div class="prose">
 			<h2>Overview</h2>
 			<p><strong>Mechatronics Engineer (Electronics Sub-team):</strong> Inherited a non-functional electronics system for the DINGO robot from previous members. Successfully troubleshot, corrected, and brought the hardware fully back in line with Stanford's original open-source specifications.</p>
-			<p><strong>Project Leader:</strong> Promoted to lead the BARK project, overseeing the entire multidisciplinary team. Continuing and finishing the open-source project.</p>
+			<p><strong>Project Leader:</strong> Promoted to lead the BARK project, with full ownership of its decisions. I managed the multidisciplinary team, distributed the tasks and kept the overall view of the project, while still working on the hardware, mainly the electronics.</p>
 		</div>
 
 		<figure class="radar-figure">
@@ -77,35 +87,26 @@
 
 	<section>
 		<h2>Gallery</h2>
-		<div class="gallery-grid">
-
-			<!-- TODO: replace with images/dingo-render.jpg once available -->
-
-			<!-- TODO: replace with images/dingo-precharge-circuit.jpg once available -->
-
-			<!-- Vecchia index card: DINGO sul banco, telaio aperto sull'elettronica. -->
-			<img src="images/dingo_assembled.jpg" width="1200" height="900" loading="lazy"
-				 alt="The assembled DINGO robot on a workbench, its open chassis showing the wiring and boards"
-				 class="gallery-item">
-
-			<figure class="gallery-figure">
-				<!-- TODO: didascalia dedotta dal nome del file, controlla che descriva il clip. -->
-				<video class="gallery-item gallery-item--portrait" controls preload="metadata" playsinline>
+		<!-- TODO: replace with images/dingo-render.jpg once available -->
+		<!-- TODO: replace with images/dingo-precharge-circuit.jpg once available -->
+		<div class="shots">
+			<figure class="shot" style="--r:1.333">
+				<a href="images/dingo_assembled.jpg"><img src="images/dingo_assembled.jpg" width="1200" height="900" loading="lazy" alt="The assembled DINGO robot on a workbench, its open chassis showing the wiring and boards"></a>
+			</figure>
+			<figure class="shot" style="--r:0.562">
+				<video controls preload="none" playsinline width="478" height="850" poster="videos/dingo_move.jpg">
 					<source src="videos/dingo_move.mp4" type="video/mp4">
 					Your browser does not support the video tag.
 				</video>
 				<figcaption class="gallery-caption">DINGO moving under its own control after the electronics were repaired.</figcaption>
 			</figure>
-
-			<figure class="gallery-figure">
-				<!-- TODO: didascalia dedotta dal nome del file, controlla che descriva il clip. -->
-				<video class="gallery-item gallery-item--portrait" controls preload="metadata" playsinline>
+			<figure class="shot" style="--r:0.562">
+				<video controls preload="none" playsinline width="720" height="1280" poster="videos/dingo_troubleshoot.jpg">
 					<source src="videos/dingo_troubleshoot.mp4" type="video/mp4">
 					Your browser does not support the video tag.
 				</video>
 				<figcaption class="gallery-caption">Troubleshooting the electronics inherited with the robot.</figcaption>
 			</figure>
-
 		</div>
 	</section>
 

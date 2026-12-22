@@ -5,6 +5,12 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Johnan Luca | Online Portfolio</title>
 	<meta name="description" content="Johnan Luca, MSc Robotics at EPFL. Robots built end to end: mechanics, electronics and software.">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="Johnan Luca | Online Portfolio">
+	<meta property="og:description" content="Johnan Luca, MSc Robotics at EPFL. Robots built end to end: mechanics, electronics and software.">
+	<meta property="og:url" content="https://johnanluca02.github.io/">
+	<meta property="og:image" content="https://johnanluca02.github.io/images/byte_index_card.jpg">
+	<link rel="icon" href="favicon.svg" type="image/svg+xml">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -48,7 +54,7 @@
 		<div class="prose" id="about">
 			<h2>About</h2>
 			<p>Passionate about general robotics, MedTech, and exploring applications in extreme environments. I spend my time developing mechatronic and robotic projects, and building the custom embedded systems that make them move.</p>
-			<p>Most of that work happens inside BARK, the robotics group of the AI Team, a student association at EPFL. I moved from DINGO's electronic sub-team to leading the project, then led the sub-team behind PUPPER (where I designed the custom robotic arm from scratch) and I now lead BYTE as project leader and hardware designer, responsible for its pre-charge circuit and power distribution board.</p>
+			<p>Most of that work happens inside BARK, the robotics group of the AI Team, a student association at EPFL. I moved from DINGO's electronic sub-team to leading the project, then led the sub-team behind PUPPER (where I designed the custom robotic arm from scratch) and I now lead BYTE as project leader and hardware designer, responsible for its pre-charge circuit, power distribution board and communication electronics.</p>
 			<p>What keeps pulling me back is the layer where electronics and software mix: high-current distribution, motor and servo driving, and the firmware that has to hold it all together. It is also the layer I still have the most to learn about. On my own I tinker with the same problems at a much smaller scale, from a teleoperated five-axis arm to a smart lamp.</p>
 		</div>
 
@@ -63,6 +69,7 @@
 					<li tabindex="0" style="--v:5.5">Power Electronics<span class="level">Intermediate, 5.5 out of 10<i class="pads"></i></span></li>
 					<li tabindex="0" style="--v:8.5">KiCad<span class="level">Advanced, 8.5 out of 10<i class="pads"></i></span></li>
 					<li tabindex="0" style="--v:5.5">Altium<span class="level">Intermediate, 5.5 out of 10<i class="pads"></i></span></li>
+					<li tabindex="0" style="--v:5">CAN<span class="level">Intermediate, 5 out of 10<i class="pads"></i></span></li>
 				</ul>
 				<h3>Mechanics</h3>
 				<ul class="skills">
@@ -97,7 +104,7 @@
 					<h3>Robotics Retreat Hackathon</h3>
 					<div class="role">EIII AG, Leukerbad, Switzerland</div>
 					<div class="period">August 2026</div>
-					<p>Ten days on site building the Piano Maestro Robot with a multidisciplinary team, from first concept to a system that plays.</p>
+					<p>Ten days on site building the Piano Maestro Robot with a multidisciplinary team, from first concept to a system that plays. I built the step that aligns the robot with the piano and lets it find its hand position by ear.</p>
 					<ul class="tags"><li class="domain">Software</li><li>Robotics</li><li>Rapid Prototyping</li><li>Teamwork</li></ul>
 				</div>
 			</a>
@@ -127,13 +134,13 @@
 		<div class="cards">
 
 			<a class="card" href="project_byte.html">
-				<img src="images/byte_index_card.jpg" loading="lazy" alt="BYTE quadruped robot">
+				<img src="images/byte_index_card.jpg" loading="lazy" alt="BYTE V2, the quadruped robot, seen from above">
 				<div>
 					<h3>BYTE</h3>
 					<div class="role">Project leader and hardware designer</div>
 					<div class="period">2026 to now</div>
-					<p>Led the BARK team in the development of a quadruped robot called BYTE, while personally designing the Pre-Charge Circuit and PDB to manage high-current distribution and inrush current protection.</p>
-					<ul class="tags"><li class="domain">Electronics</li><li>PCB Design</li><li>Power Electronics</li></ul>
+					<p>Led the BARK team in the development of a quadruped robot called BYTE, while designing its electronics: the pre-charge circuit and its firmware, the boards linking the Jetson to twelve actuators and to the sensors and, with teammates, the PDB.</p>
+					<ul class="tags"><li class="domain">Electronics</li><li>PCB Design</li><li>Power Electronics</li><li>Firmware</li><li>CAN</li></ul>
 				</div>
 			</a>
 
@@ -152,7 +159,7 @@
 				<img src="images/dingo_index_card.jpg" loading="lazy" alt="DINGO head-on, its open chassis showing the electronics inside">
 				<div>
 					<h3>DINGO</h3>
-					<div class="role">Electronics sub-team member, promoted to team leader</div>
+					<div class="role">Electronics sub-team member, promoted to project leader</div>
 					<div class="period">2024 to 2025</div>
 					<p>Inherited a non-functional electronics system for the DINGO robot, then troubleshot and corrected the hardware back in line with Stanford's original open-source specifications.</p>
 					<ul class="tags"><li class="domain">Electronics</li><li>Troubleshooting</li><li>Sensors</li></ul>
@@ -181,7 +188,7 @@
 				<div>
 					<h3>Smart Heng Lamp</h3>
 					<div class="role">Solo developer</div>
-					<p>Developed a smart lamp with Bluetooth connectivity and programmable LED effects.</p>
+					<p>Developed a smart lamp with a touchscreen, weather over Wi-Fi, an alarm and programmable LED effects.</p>
 					<ul class="tags"><li class="domain">Software</li><li>C</li><li>RTOS</li><li>Embedded Systems</li></ul>
 				</div>
 			</a>
