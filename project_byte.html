@@ -118,7 +118,7 @@
 		<div class="two-col">
 			<div class="prose">
 				<h2>Electronics</h2>
-				<p>BYTE has twelve actuators, three per leg, and an NVIDIA Jetson Orin Nano as its main computer. Four boards connect them to each other and to the battery: two handle the power, two handle the data.</p>
+				<p>BYTE has twelve actuators, three per leg, and an NVIDIA Jetson Orin Nano as its main computer. Four boards connect them to each other and to the battery: two handle the power, two handle the data. The <a href="#pdb">power distribution board</a> was already on BYTE V1, so it is described there.</p>
 				<p>Schematics, layouts, firmware, simulations and reports are all public.</p>
 				<p class="reach"><a href="https://github.com/JohnanLuca02/BYTE_Electronics" target="_blank" rel="noopener">BYTE_Electronics on GitHub</a></p>
 			</div>
@@ -153,8 +153,6 @@
 		</div>
 	</section>
 
-	<!-- DA PUBBLICARE SOLO quando nello schema KiCad ci sono: fusibile principale, fusibile del
-	     GBL, correnti accanto agli AWG. Poi lanciare tools/power_scheme.sh e togliere questo commento. -->
 	<section id="power-scheme" class="two-col">
 		<div class="prose">
 			<h2>Power scheme</h2>
@@ -166,9 +164,10 @@
 
 			<h3>An emergency stop that fails safe</h3>
 			<p>The emergency button does not cut the battery line: it cuts the coil of the main relay, through a normally closed contact. A small button is enough, no software is involved, and a broken wire has the same effect as pressing it.</p>
-			<p>Its limit is a relay with welded contacts, which no button can open. Pre-charging the line lowers that risk, and the main fuse next to the battery covers a short circuit while the robot is running.</p>
+			<p>Its limit is a relay with welded contacts, which no button can open. Pre-charging the line lowers that risk. For a hard short circuit, the scheme now includes a 100&nbsp;A main fuse right after the battery, before everything else.</p>
 
 			<dl class="facts">
+				<dt>Main fuse</dt><dd>100 A</dd>
 				<dt>Battery line</dt><dd>8 AWG</dd>
 				<dt>To each PDB</dt><dd>10 AWG</dd>
 				<dt>To each motor</dt><dd>14 AWG</dd>
@@ -216,27 +215,6 @@
 			<p>Version 1 charges the four boards correctly on their own. With all twelve motor drivers connected it stalls at about 5&nbsp;V: the drivers start drawing power before the line is charged, and at 24&nbsp;V the resistor can deliver 2.9&nbsp;W at most.</p>
 			<p>Bench tests, adding one load at a time, led to the cause. The robot now runs on a 6S battery with a temporary firmware. For version 2.0 I have specified a different approach: no resistor, with the hot-swap controller limiting the current through a MOSFET chosen for linear operation.</p>
 			<p><a href="https://github.com/JohnanLuca02/BYTE_Electronics/blob/main/Good_Boy_Limiter/GBL_Documentation/GBL_Documentation.pdf" target="_blank" rel="noopener">Read the full report (PDF)</a></p>
-		</div>
-	</section>
-
-	<section id="pdb">
-		<div class="two-col">
-			<div class="prose">
-				<h2>Power distribution board</h2>
-				<p>Each leg has its own board. It takes the battery line, holds the bulk capacitors that supply the current peaks of the motors, and feeds the three actuators of that leg. I led its design, together with teammates, and routed the board.</p>
-				<p>It has two battery inputs in series, for two 6S packs: 44.4&nbsp;V nominal, with a 22.2&nbsp;V tap. A sensing output lets the Good Boy Limiter read its voltage.</p>
-			<dl class="facts">
-				<dt>Capacitors</dt><dd>6 &times; 330 &micro;F per board</dd>
-				<dt>Outputs</dt><dd>3 actuators, 24 V tap</dd>
-				<dt>Tools</dt><dd>KiCad, EasyEDA</dd>
-			</dl>
-			</div>
-		<div class="shots">
-			<figure class="shot" style="--r:1.469">
-				<a href="images/PDB_clean.png"><img src="images/PDB_clean.png" width="956" height="651" loading="lazy" alt="Power distribution board, 3D render"></a>
-				<figcaption class="gallery-caption">Power distribution board (PDB), 3D render.</figcaption>
-			</figure>
-		</div>
 		</div>
 	</section>
 
@@ -325,7 +303,7 @@
 		</div>
 	</section>
 
-	<section>
+	<section id="v1">
 		<div class="prose">
 			<h2>BYTE V1</h2>
 			<p>The first version of the robot. In the stress test we push down on it while it stands, for two reasons: to check that the structure holds, and to monitor the current draw and see whether the power distribution boards behave as expected.</p>
@@ -342,6 +320,27 @@
 				</video>
 				<figcaption class="gallery-caption">Mechanical and electrical stress test.</figcaption>
 			</figure>
+		</div>
+	</section>
+
+	<section id="pdb">
+		<div class="two-col">
+			<div class="prose">
+				<h2>Power distribution board</h2>
+				<p>Designed for BYTE V1 and still used on V2, where each leg has its own board. It takes the battery line, holds the bulk capacitors that supply the current peaks of the motors, and feeds the three actuators of that leg. I led its design, together with teammates, and routed the board.</p>
+				<p>It has two battery inputs in series, for two 6S packs: 44.4&nbsp;V nominal, with a 22.2&nbsp;V tap. A sensing output lets the Good Boy Limiter read its voltage.</p>
+			<dl class="facts">
+				<dt>Capacitors</dt><dd>6 &times; 330 &micro;F per board</dd>
+				<dt>Outputs</dt><dd>3 actuators, 24 V tap</dd>
+				<dt>Tools</dt><dd>KiCad, EasyEDA</dd>
+			</dl>
+			</div>
+		<div class="shots">
+			<figure class="shot" style="--r:1.469">
+				<a href="images/PDB_clean.png"><img src="images/PDB_clean.png" width="956" height="651" loading="lazy" alt="Power distribution board, 3D render"></a>
+				<figcaption class="gallery-caption">Power distribution board (PDB), 3D render.</figcaption>
+			</figure>
+		</div>
 		</div>
 	</section>
 
