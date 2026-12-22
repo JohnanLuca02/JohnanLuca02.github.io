@@ -118,7 +118,11 @@
 		<div class="two-col">
 			<div class="prose">
 				<h2>Electronics</h2>
-				<p>BYTE has twelve actuators, three per leg, and an NVIDIA Jetson Orin Nano as its main computer. Four boards connect them to each other and to the battery: two handle the power, two handle the data. The <a href="#pdb">power distribution board</a> was already on BYTE V1, so it is described there.</p>
+				<p>BYTE has twelve actuators, three per leg, and an NVIDIA Jetson Orin Nano as main computer. The electronics uses four custom board designs:</p>
+				<dl class="facts">
+					<dt>Power</dt><dd><a href="#gbl">Good Boy Limiter</a> (pre-charge) and <a href="#pdb">PDB</a> (power distribution, first used on V1)</dd>
+					<dt>Data</dt><dd><a href="#spine">SPIne</a> (Jetson to CAN) and <a href="#rib">Rib</a> (sensor connectors)</dd>
+				</dl>
 				<p>Schematics, layouts, firmware, simulations and reports are all public.</p>
 				<p class="reach"><a href="https://github.com/JohnanLuca02/BYTE_Electronics" target="_blank" rel="noopener">BYTE_Electronics on GitHub</a></p>
 			</div>
@@ -156,15 +160,14 @@
 	<section id="power-scheme" class="two-col">
 		<div class="prose">
 			<h2>Power scheme</h2>
-			<p>Before the boards could become a robot, someone had to decide how everything connects. I drew this scheme from scratch: battery, protections, four power distribution boards, twelve actuators, four CAN buses, computer and sensors on a single sheet.</p>
-			<p>It is also the assembly guide. It gives the gauge of every power cable, the order of the actuators on each CAN bus and where to enable the termination resistors.</p>
+			<p>I drew this scheme from scratch. It shows the wiring of the whole robot on one sheet: battery, protections, four power distribution boards, twelve actuators, four CAN buses, Jetson and sensors. It also specifies cable gauges, actuator order on each CAN bus and where to enable the termination resistors.</p>
 
-			<h3>Sizing cables without measurements</h3>
-			<p>The real current draw could only be measured once the robot was wired. So I sized each cable for the total nominal current it could carry, plus a 50% margin for the peaks of the motors.</p>
+			<h3>Cable sizing</h3>
+			<p>Total nominal current of each cable plus a 50% margin for motor peaks. The real current draw could not be measured before the robot was wired.</p>
 
-			<h3>An emergency stop that fails safe</h3>
-			<p>The emergency button does not cut the battery line: it cuts the coil of the main relay, through a normally closed contact. A small button is enough, no software is involved, and a broken wire has the same effect as pressing it.</p>
-			<p>Its limit is a relay with welded contacts, which no button can open. Pre-charging the line lowers that risk. For a hard short circuit, the scheme now includes a 100&nbsp;A main fuse right after the battery, before everything else.</p>
+			<h3>Protection</h3>
+			<p>The emergency button opens the coil of the main relay through a normally closed contact, without software. A broken wire also opens the relay. The button has no effect if the relay contacts are welded; the pre-charge reduces that risk.</p>
+			<p>A 100&nbsp;A main fuse after the battery covers short circuits.</p>
 
 			<dl class="facts">
 				<dt>Main fuse</dt><dd>100 A</dd>
@@ -211,9 +214,9 @@
 			</figure>
 		</div>
 		<div class="prose lesson">
-			<h3>What the robot taught me</h3>
-			<p>Version 1 charges the four boards correctly on their own. With all twelve motor drivers connected it stalls at about 5&nbsp;V: the drivers start drawing power before the line is charged, and at 24&nbsp;V the resistor can deliver 2.9&nbsp;W at most.</p>
-			<p>Bench tests, adding one load at a time, led to the cause. The robot now runs on a 6S battery with a temporary firmware. For version 2.0 I have specified a different approach: no resistor, with the hot-swap controller limiting the current through a MOSFET chosen for linear operation.</p>
+			<h3>Known issue in version 1</h3>
+			<p>With all twelve motor drivers connected, the pre-charge stalls at about 5&nbsp;V. The drivers draw power before the line is charged, and at 24&nbsp;V the resistor delivers 2.9&nbsp;W at most. I found the cause with bench tests, adding one load at a time.</p>
+			<p>The robot currently runs on a 6S battery with a temporary firmware. Planned for version 2.0: no resistor, with the LM5069 limiting the current through a MOSFET rated for linear operation.</p>
 			<p><a href="https://github.com/JohnanLuca02/BYTE_Electronics/blob/main/Good_Boy_Limiter/GBL_Documentation/GBL_Documentation.pdf" target="_blank" rel="noopener">Read the full report (PDF)</a></p>
 		</div>
 	</section>
@@ -262,8 +265,8 @@
 			</figure>
 		</div>
 		<div class="prose lesson">
-			<h3>A resistor found by simulation</h3>
-			<p>I had assumed the SPI lines were too short to need termination. A signal integrity simulation of the routed board showed otherwise: the clock rang down to 2.09&nbsp;V, below the 2.31&nbsp;V the microcontroller needs to read a high level. A 33&nbsp;&Omega; series resistor on each clock line brings that to 2.79&nbsp;V, so I added it to the layout.</p>
+			<h3>Signal integrity</h3>
+			<p>I first assumed the SPI lines were too short to need termination. The simulation of the routed board showed the clock ringing down to 2.09&nbsp;V, below the 2.31&nbsp;V high-level threshold of the microcontroller. A 33&nbsp;&Omega; series resistor on each clock line raises it to 2.79&nbsp;V. Not yet verified on hardware.</p>
 			<p><a href="https://github.com/JohnanLuca02/BYTE_Electronics/blob/main/BYTE_SPIne/Documentation/BYTE_SPIne_Documentation.pdf" target="_blank" rel="noopener">Design report (PDF)</a></p>
 			<p><a href="https://github.com/JohnanLuca02/BYTE_Electronics/blob/main/BYTE_SPIne/Documentation/BYTE_SPIne_SI_Simulation.pdf" target="_blank" rel="noopener">Signal integrity report (PDF)</a></p>
 		</div>
